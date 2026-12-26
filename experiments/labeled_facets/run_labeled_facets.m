@@ -1,5 +1,5 @@
 function T = run_labeled_facets(surfs)
-%RUN_LABELED_FACETS  mpCUT on the 89 surfaces of Labeled Facets [46], binary evaluation.
+%RUN_LABELED_FACETS  mpCUT on the 89 surfaces of Labeled Facets (cited in the paper), binary evaluation.
 %
 %   T = run_labeled_facets(surfs)        default: 1:89
 %   R = 10 x the median edge length of the cleaned surface (about 400 vertices within R, as on
