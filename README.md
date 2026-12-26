@@ -2,7 +2,7 @@
 
 MATLAB code of mpCUT, an unsupervised method that segments a triangle mesh into regions with the same relief pattern. It combines mpLBP descriptors computed at query points with a graph-cut.
 
-> Code of the revised paper (under review). For the review, the data, the results and the scripts of the studies are in a temporary archive: [archive link]. After acceptance it will be replaced by a permanent archive containing only the data that can be redistributed.
+> Code of the revised paper (under review). For the review, the data and the precomputed results are in a temporary archive, whose link is available only to the reviewers. After acceptance, a permanent archive containing only the data that can be redistributed will be linked here.
 
 ## Requirements
 
@@ -83,8 +83,6 @@ Images of the paper (Fig. 9, Fig. 10, Fig. 11, and the results and uCM of all th
 addpath experiments/figures
 figure_paper              % results/figures/res_<id>.png, ucm_<id>.png, nefertiti_res.png, wp_res.png
 ```
-
-Ablation and sensitivity (Tables 3 and 4), the CGAL SDF row of Table 2, and the run of Table 5: the scripts of these studies, as they were run and with their input data, are in the `studies/` folder of the archive.
 
 Time of each step and memory footprint of one run: `run_runtime('shrec18', 16, 1)` or `run_runtime('statuettes', 'nefertiti', 1)`, one run per fresh MATLAB session, because the peak memory of a process cannot be reset.
 
