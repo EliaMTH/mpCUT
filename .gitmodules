@@ -1,0 +1,4 @@
+[submodule "third_party/GCMex"]
+	path = third_party/GCMex
+	url = https://github.com/shaibagon/GCMex.git
+	ignore = untracked

@@ -1,0 +1,16 @@
+function M=matrixrot3D(axislab,ang)
+
+switch axislab
+    case 'x'
+        M=[1   0         0;           ...
+           0   cos(ang)  -sin(ang);   ...
+           0   sin(ang)  cos(ang)];
+    case 'y'
+        M=[cos(ang)     0  sin(ang);   ...
+           0            1  0;          ...
+           -sin(ang)    0  cos(ang)];
+    case 'z'
+        M=[cos(ang)	-sin(ang)   0;...
+           sin(ang)	cos(ang)    0;
+           0        0           1];
+end
