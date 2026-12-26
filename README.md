@@ -14,6 +14,14 @@ MATLAB code of mpCUT, an unsupervised method that segments a triangle mesh into 
 
 ## Installation
 
+GCMex is a git submodule, so clone with `--recursive` (the ZIP download of GitHub does not include it):
+
+```
+git clone --recursive https://github.com/EliaMTH/mpCUT.git
+```
+
+After a plain clone, `git submodule update --init` fetches it. `compile_gc` needs a C++ compiler set up for MEX (`mex -setup C++`). Then, in MATLAB:
+
 ```matlab
 % from the folder of the repository
 cd third_party/GCMex
@@ -41,12 +49,12 @@ The mesh must be oriented consistently, with the normals pointing outwards: the 
 | Step | Function | Paper |
 |---|---|---|
 | mesh cleaning (no change on a clean mesh) | `mpcut.prepare_mesh` | – |
-| curvature, normals, smoothness weights | `mpcut.mesh_geometry` | Sec. 3.3, Eq. (3) |
+| curvature, normals, smoothness weights | `mpcut.mesh_geometry` | Sec. 3.5, Eq. (4) |
 | punctual LBP of every vertex | `mpcut.punctual_lbp` | Sec. 3.3 |
 | query points: Poisson-disk sampling, shift to the valleys, merge, fill | `mpcut.query_points` | Sec. 3.2, Eq. (1) |
 | mpLBP histograms of the query points | `mpcut.descriptors` | Sec. 3.3 |
 | cores: k-means centroids | `mpcut.find_cores` | Sec. 3.4 |
-| graph-cut: alpha-expansion, labels in index order | `mpcut.graphcut_labeling` | Sec. 3.5, Eq. (4) |
+| graph-cut: alpha-expansion, labels in index order | `mpcut.graphcut_labeling` | Sec. 3.5, Eq. (5) |
 | post-processing | `mpcut.postprocess` | Sec. 3.6 |
 
 The only random step is the Poisson-disk sampling, which has its own seed (`params.seed`). The global random generator is not used. With the same seed and the same GCMex build, the results are identical.

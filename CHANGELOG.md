@@ -16,19 +16,19 @@ Differences from the code of the submitted paper (`mpCUT.m`, `mpCUTpostprocess.m
 
 ### Fixes
 
-- Vertices within R of the mesh border are left out of the histograms (B15). They used to enter as LBP 0.
-- Query points with no described vertex within 2R are dropped (B2).
-- `AddNodesToUncoreverdAreas`: vertices with no initial sample within R no longer stop the run (B1).
+- Vertices within R of the mesh border are left out of the histograms. They used to enter as LBP 0.
+- Query points with no described vertex within 2R are dropped.
+- `AddNodesToUncoreverdAreas`: vertices with no initial sample within R no longer stop the run.
 - Shift of the query points (`find_query_points2`, `RemoveMultipleClusters`), on meshes with triangles much larger than the median edge. Both cases used to stop with an error:
   - a sample with no vertex within R stays where it is, as the code already did for neighbourhoods with fewer than 3 vertices;
   - when `dbscan` marks every vertex within R as noise, all of them are kept.
-- Post-processing: a set of vertices with no labelled neighbour keeps its graph-cut labels (B4). Vertices left at label 0 are reassigned (A3). Both cases used to stop with an error.
+- Post-processing: a set of vertices with no labelled neighbour keeps its graph-cut labels. Vertices left at label 0 are reassigned. Both cases used to stop with an error.
 - Mesh cleaning before the method (no change on a clean mesh):
-  - extra columns of the vertices dropped (A10);
+  - extra columns of the vertices dropped;
   - coincident vertices welded;
   - repeated faces and faces with a repeated index removed;
-  - unused vertices removed (A7);
-  - faces of zero area left out of the geometry (A9).
+  - unused vertices removed;
+  - faces of zero area left out of the geometry.
 
 ### Code
 

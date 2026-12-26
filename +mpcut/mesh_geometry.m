@@ -5,7 +5,7 @@ function G = mesh_geometry(v, f, fg, lambda_sc)
 %   f: all the faces (topology: arcs); fg: the faces of nonzero area (geometry).
 %   Curvature: compute_curvature of toolbox_graph (Cohen-Steiner & Morvan, curvature tensor
 %   smoothed over 3 rings, as fast_curv); shape index from the principal curvatures (Koenderink).
-%   Arcs: the unique edges of the faces. Weights, Eq. (3): w = exp(-dH^2 / (2 lambda_sc std(dH)^2)),
+%   Arcs: the unique edges of the faces. Weights, Eq. (4): w = exp(-dH^2 / (2 lambda_sc std(dH)^2)),
 %   dH = |H(u) - H(v)| with H the mean curvature (a NaN difference counts as 0).
 %   G.Umax (principal direction), G.hfun (shape index), G.normals, G.Cmean, G.arcdata = [u v w],
 %   G.medge (median edge length), G.area.

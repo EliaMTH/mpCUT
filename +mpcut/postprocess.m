@@ -9,8 +9,8 @@ function vLabels_ref = postprocess(v, f, vLabels, arcdata, C1, R, vld_thr, area_
 %      are reassigned as in 2.
 %   4. Each label is renamed with the graph-cut label (core) that most of its vertices had.
 %   Fixes active only where the paper code stops with an error (the output elsewhere does not
-%   change): B4, a set of vertices to reassign with no labelled neighbour (a whole component of
-%   the mesh removed) keeps the graph-cut labels; A3, vertices still at 0 before the renaming
+%   change): a set of vertices to reassign with no labelled neighbour (a whole component of
+%   the mesh removed) keeps the graph-cut labels; vertices still at 0 before the renaming
 %   take the most frequent label among their labelled neighbours, the rest keep the graph-cut
 %   label.
 
@@ -52,7 +52,7 @@ node_idxs = find(vLabels_ref == 0);
 if numel(node_idxs) == 1
     nb = neighbors(full_graph, node_idxs);
     targetL = FindMostFrequentLabel(vLabels_ref(nb), 0);
-    vLabels_ref(node_idxs) = no_nan(targetL, vLabels(node_idxs));   % B4
+    vLabels_ref(node_idxs) = no_nan(targetL, vLabels(node_idxs));
 else
     tarcs = FindPartialArcs(arcs, node_idxs, false);
     [tarcs, tarcs_decode] = rearrangeArcs(tarcs, node_idxs);
@@ -67,7 +67,7 @@ else
         nb = arrayfun(getNeighbors, t_idxs, 'UniformOutput', false);
         nb = setdiff(unique(vertcat(nb{:})), t_idxs);
         targetL = FindMostFrequentLabel(vLabels_ref(nb), 0);
-        vLabels_ref(t_idxs) = no_nan(targetL, vLabels(t_idxs));     % B4
+        vLabels_ref(t_idxs) = no_nan(targetL, vLabels(t_idxs));
     end
 end
 % -------------------------------------------------------------------------
@@ -92,7 +92,7 @@ node_idxs = find(vLabels_ref == 0);
 if numel(node_idxs) == 1
     nb = neighbors(full_graph, node_idxs);
     targetL = FindMostFrequentLabel(vLabels_ref(nb), 0);
-    vLabels_ref(node_idxs) = no_nan(targetL, vLabels(node_idxs));   % B4
+    vLabels_ref(node_idxs) = no_nan(targetL, vLabels(node_idxs));
 else
     tarcs = FindPartialArcs(arcs, node_idxs, false);
     [tarcs, tarcs_decode] = rearrangeArcs(tarcs, node_idxs);
@@ -107,14 +107,14 @@ else
         nb = arrayfun(getNeighbors, t_idxs, 'UniformOutput', false);
         nb = setdiff(unique(vertcat(nb{:})), t_idxs);
         targetL = FindMostFrequentLabel(vLabels_ref(nb), 0);
-        vLabels_ref(t_idxs) = no_nan(targetL, vLabels(t_idxs));     % B4
+        vLabels_ref(t_idxs) = no_nan(targetL, vLabels(t_idxs));
     end
 end
 % -------------------------------------------------------------------------
 
 
 
-% --------- A3: vertices still at 0 (RenameLabels would fail) -------------
+% --------- vertices still at 0 (RenameLabels would fail) -----------------
 z = find(vLabels_ref == 0);
 while ~isempty(z)
     nz = numel(z);
@@ -136,7 +136,7 @@ vLabels_ref=vLabels_ref(:);
 end
 %%
 function L = no_nan(targetL, orig)
-% B4: no labelled neighbour, the labels of the graph-cut stay.
+% No labelled neighbour: the labels of the graph-cut stay.
 if isnan(targetL)
     L = orig;
 else

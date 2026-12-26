@@ -5,7 +5,7 @@ function [LBP, info] = punctual_lbp(v, f, G, R, P)
 %   G from mpcut.mesh_geometry; P = multP2P(nrad, multP). For each vertex, the vertices within R
 %   are projected on the tangent plane, split in rings and sectors, and the shape index of the
 %   sectors is compared with that of the vertex. LBP is nv x nrad (int16). The vertices within R
-%   of the mesh border get -1 and are skipped by the histograms (B15: their neighbourhood is
+%   of the mesh border get -1 and are skipped by the histograms (their neighbourhood is
 %   cut by the border). Runs in parallel if a pool is open.
 
 hfun = G.hfun; normals = G.normals; main_dir = G.Umax;

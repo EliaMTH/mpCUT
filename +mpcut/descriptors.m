@@ -5,7 +5,7 @@ function [X, qp, nid, info] = descriptors(LBP, v, qp, R, P, hist_factor)
 %   X(:, i): histogram of the punctual LBP of the vertices within hist_factor * R (2R) of query
 %   point i, one histogram of P(k) + 1 bins per ring, rings side by side, each divided by the
 %   number of described vertices (as ComputeMPLBP of mpCUT.m). Query points with no described
-%   vertex within 2R are dropped (B2). nid(u): the query point within R of vertex u, as
+%   vertex within 2R are dropped. nid(u): the query point within R of vertex u, as
 %   qpnodesIdentityFinder; a vertex with none takes the nearest query point.
 
 X = histos(LBP, v, qp, hist_factor * R, P);

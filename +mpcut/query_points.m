@@ -12,7 +12,7 @@ function [qp, info] = query_points(v, fg, p)
 %      are fixed, the others removed (find_query_points2).
 %   3. Query points closer than R/10 merged (clean_messy_points).
 %   4. Vertices with no query point within R get one from the initial samples
-%      (AddNodesToUncoreverdAreas, with the fix B1).
+%      (AddNodesToUncoreverdAreas, fixed for vertices with no initial sample within R).
 %   The console output of step 2 is captured, not printed.
 
 R = p.R;

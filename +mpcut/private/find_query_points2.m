@@ -1,8 +1,8 @@
 function [qp,qp_initial_sample,sinfo]=find_query_points2(v,f,Rpunctsignal,nit,nsamples,seed)
-%FIND_QUERY_POINTS2  find_query_points2 of mpCUT_DEFINITIVE/mpCUT_tools, with the mesh passed in.
+%FIND_QUERY_POINTS2  find_query_points2 of the submitted code, with the mesh passed in.
 %   Changes, none of them in the computation: the mesh (v, f) is passed instead of the file name;
 %   the Poisson-disk sampling is poissondisk_sampling_matlab with the given seed, in place of the
-%   MeshLab call (D8, block B2 of piano_rilascio.md); the 'verbose' plots are removed. The third
+%   MeshLab call; the 'verbose' plots are removed. The third
 %   output is the info of the sampling. The shifting loop and its subfunctions are unchanged, but for
 %   one guard: a sample with no vertex within R takes the branch of the original for neighbourhoods
 %   with fewer than 3 points instead of erroring on Normals(pp_idx{j}(1),:) (Labeled Facets).

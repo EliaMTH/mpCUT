@@ -1,10 +1,10 @@
 function [pp_idx,pp_dist]=RemoveMultipleClusters(v,c_center,pp_idx,pp_dist,R)
-% RemoveMultipleClusters of mpCUT_DEFINITIVE/mpCUT_tools, with two guards that trigger only where the
+% RemoveMultipleClusters of the submitted code, with two guards that trigger only where the
 % original always ended in an error in find_query_points2 (empty pp_idx{j}); found on Labeled Facets,
 % surfaces with triangles much larger than the median edge:
 %   - no vertex within R: the empty neighbourhood is left as it is (dbscan errors on empty input);
 %   - every vertex within R is dbscan noise (no two within R/4): all of them are kept.
-% Known issue A4, kept for reproducibility: cl==cl(k) where cl==cl_id(k) is meant.
+% Known issue, kept for reproducibility: cl==cl(k) where cl==cl_id(k) is meant.
 for j=1:numel(pp_idx)
     if isempty(pp_idx{j}), continue; end   % guard: no vertex within R
     tpoints=v(pp_idx{j},:);

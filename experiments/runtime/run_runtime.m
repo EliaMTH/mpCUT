@@ -1,5 +1,5 @@
 function T = run_runtime(dataset, item, seed)
-%RUN_RUNTIME  Time of each step and memory footprint of one run of mpCUT (R1-6).
+%RUN_RUNTIME  Time of each step and memory footprint of one run of mpCUT (Sec. 5.4).
 %
 %   T = run_runtime('shrec18', wM, seed)        SHREC'18 model wM (file order), R 0.5
 %   T = run_runtime('statuettes', name, seed)   'nefertiti' or 'woman_praying', parameters of

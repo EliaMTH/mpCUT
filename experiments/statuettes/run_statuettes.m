@@ -2,9 +2,9 @@ function run_statuettes(seed)
 %RUN_STATUETTES  mpCUT on the two statuettes of Fig. 9 (no ground truth).
 %
 %   run_statuettes(seed)                 default seed 1
-%   Parameters of each statuette (statuette_setup, Table 1 of the revised paper): Nefertiti R 0.3,
+%   Parameters of each statuette (statuette_setup, Table 1 of the paper): Nefertiti R 0.3,
 %   lambda 0.75, lambda_sc 0.75, 15 k-means centroids as cores; Woman praying (WP) R 0.03,
-%   lambda 0.4, lambda_sc 1. The rest as the default of the revision (multP 8, 10 cores for WP,
+%   lambda 0.4, lambda_sc 1. The rest as the defaults (multP 8, 10 cores for WP,
 %   alpha-expansion in index order, MATLAB Poisson-disk sampling).
 %   Output: results/statuettes/<name>.mat (labels, info), with the time of each step.
 

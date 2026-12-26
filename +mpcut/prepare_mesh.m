@@ -2,14 +2,14 @@ function M = prepare_mesh(v, f, flip)
 %PREPARE_MESH  Mesh cleaning before mpCUT (no change on a clean mesh).
 %
 %   M = mpcut.prepare_mesh(v, f, flip)
-%   - only the xyz columns of v (some files carry xyz + RGB, A10);
+%   - only the xyz columns of v (some files carry xyz + RGB);
 %   - vertices with the same coordinates welded (at distance 0 the punctual LBP has no ring);
 %   - faces repeated with the same vertices removed with all their copies (two coincident
 %     triangles with opposite winding), faces with a repeated index removed;
-%   - vertices used by no face removed (their normal is NaN, A7);
+%   - vertices used by no face removed (their normal is NaN);
 %   - optionally, the orientation of the faces reversed;
 %   - faces of zero area kept for the topology (arcs, border, post-processing) and left out of
-%     the geometry (normals, curvature, sampling; their normal is 0/0, A9): M.fg.
+%     the geometry (normals, curvature, sampling; their normal is 0/0): M.fg.
 %   M.v, M.f, M.fg, and M.info: counts, M.info.map (input vertex -> vertex of M, 0 if removed),
 %   M.info.keep (input vertices that have a vertex in M), M.info.face_keep (input index of each
 %   face of M.f, for data given per face).

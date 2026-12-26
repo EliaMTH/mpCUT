@@ -1,5 +1,5 @@
 function [lab, info] = graphcut_labeling(X, C, nid, arcdata, nv, p)
-%GRAPHCUT_LABELING  Labels of the vertices by graph-cut (Sec. 3.5, Eq. (4)).
+%GRAPHCUT_LABELING  Labels of the vertices by graph-cut (Sec. 3.5, Eq. (5)).
 %
 %   [lab, info] = mpcut.graphcut_labeling(X, C, nid, arcdata, nv, p)
 %   X: query point descriptors; C: cores (columns); nid: vertex -> query point; arcdata = [u v w].

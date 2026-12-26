@@ -1,11 +1,10 @@
 function qp=AddNodesToUncoreverdAreas(qp,v,R,qp_initial_sample)
-%ADDNODESTOUNCOREVERDAREAS  Copy of mpCUT_DEFINITIVE/mpCUT_tools, with the fix B1 (piano_rilascio.md).
+%ADDNODESTOUNCOREVERDAREAS  AddNodesToUncoreverdAreas of the submitted code, with one fix.
 %
 %   Same as the original when every uncovered vertex has an initial sample within R (then the
 %   output is identical). The original stops with an index error when an uncovered vertex has
-%   no initial sample within R (seen at gamma 2.5 in block B2, 23/12): here such a vertex is
-%   added itself as a query point, as the paper describes (D4), unless a vertex added before is
-%   within R of it. Used only by study_lf (verifiche/lf_tools first on the path).
+%   no initial sample within R (seen with gamma 2.5): here such a vertex is added itself as a
+%   query point, as the paper describes, unless a vertex added before is within R of it.
 
 AddNodesFlag=false;
 
@@ -28,7 +27,7 @@ if AddNodesFlag
     for j=1:numel(samples_idx)
         if numel(pp_idx{j})==0
             if isempty(samples_idx{j})
-                nosample(j)=true;          % fix B1: handled below
+                nosample(j)=true;          % fix: handled below
             elseif numel(intersect(sample_namelist(sample_available_reg),samples_idx{j}))==0
                 sample_available_reg(samples_idx{j}(1))=true;
             end
@@ -36,7 +35,7 @@ if AddNodesFlag
     end
     qp=[qp;qp_initial_sample(sample_available_reg,:)];
 
-    % fix B1: uncovered vertices without an initial sample within R, the vertex itself
+    % fix: uncovered vertices without an initial sample within R, the vertex itself
     jj=find(nosample);
     added=zeros(0,3);
     for j=jj(:)'
