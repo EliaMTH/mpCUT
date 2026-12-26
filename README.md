@@ -2,7 +2,7 @@
 
 MATLAB code of mpCUT, an unsupervised method that segments a triangle mesh into regions with the same relief pattern. It combines mpLBP descriptors computed at query points with a graph-cut.
 
-> Code of the revised paper (under review). Data, results and the scripts of the studies are in a separate archive: [archive link].
+> Code of the revised paper (under review). For the review, the data, the results and the scripts of the studies are in a temporary archive: [archive link]. After acceptance it will be replaced by a permanent archive containing only the data that can be redistributed.
 
 ## Requirements
 
