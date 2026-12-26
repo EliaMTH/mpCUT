@@ -16,7 +16,7 @@ p.seed = 1;              % seed of the Poisson-disk sampling (the only random st
 
 % --- descriptor (Sec. 3.3) ---------------------------------------------------------------------
 p.nrad = 3;              % rings of the mpLBP descriptor
-p.multP = 8;             % points on the first ring; ring k has k * multP points (multP2P)
+p.multP = 8;             % points on the first ring; ring k has (2k - 1) * multP points (multP2P)
 
 % --- cores (Sec. 3.4) --------------------------------------------------------------------------
 p.ncores = 10;           % k-means centroids of the query point descriptors, all used as cores

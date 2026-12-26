@@ -74,7 +74,7 @@ run_statuettes            % the two statuettes of Fig. 9 (no ground truth)
 The statuettes cannot be redistributed: their sources are cited in the paper. Woman praying was converted to the mesh used in the paper with MeshLab, with steps that are not documented, so a mesh prepared from the original file may give slightly different results.
 
 Results go to `results/` (ignored by git).
-- `run_shrec18` reports mIoU, mIoU over the GT regions, ARI, boundary F-score (tolerance R/2) and the IoU of the small GT regions (`mpcut.eval.seg_metrics`, `mpcut.eval.boundary_f`).
+- `run_shrec18` prints the mean and standard deviation over the seeds of mIoU, mIoU over the GT regions, ARI, boundary F-score (tolerance R/2) and the IoU of the small GT regions (`mpcut.eval.seg_metrics`, `mpcut.eval.boundary_f`). `results/shrec18/shrec18_metrics.csv` holds all the measures of Table 2 for every model and seed, including point accuracy, NMI and the numbers of labels.
 - `run_labeled_facets` prints the means of Table 5, over the surfaces where each class covers at least 1% of the vertices.
 
 Images of the paper (Fig. 9, Fig. 10, Fig. 11, and the results and uCM of all the SHREC'18 models), from the saved results and without recomputing them:
